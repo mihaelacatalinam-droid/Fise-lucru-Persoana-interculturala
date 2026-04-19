@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fișe de lucru — Persoana în societatea interculturală | Clasa a VI-a</title>
+<style>
+:root{
+  --amber-light:#FAEEDA;--amber-mid:#EF9F27;--amber-dark:#633806;--amber-border:#BA7517;
+  --teal-light:#E1F5EE;--teal-mid:#1D9E75;--teal-dark:#085041;--teal-border:#0F6E56;
+  --purple-light:#EEEDFE;--purple-mid:#7F77DD;--purple-dark:#26215C;--purple-border:#534AB7;
+  --green-ok:#EAF3DE;--green-txt:#27500A;--green-brd:#639922;
+  --red-err:#FCEBEB;--red-txt:#501313;--red-brd:#A32D2D;
+  --bg:#fff;--bg2:#f7f7f5;--bg3:#f0efeb;
+  --txt:#1a1a1a;--txt2:#555;--txt3:#888;
+  --brd:#e0ddd6;--brd2:#c8c5bc;
+  --radius:10px;--radius-sm:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:var(--bg2);color:var(--txt);min-height:100vh}
+.page{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+
+/* HEADER */
+.site-header{background:var(--bg);border:1px solid var(--brd);border-radius:var(--radius);padding:20px 24px;margin-bottom:20px}
+.site-title{font-size:18px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.site-sub{font-size:13px;color:var(--txt2)}
+.student-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--brd)}
+.field-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);margin-bottom:4px}
+.field-input{width:100%;padding:8px 10px;border:1px solid var(--brd2);border-radius:var(--radius-sm);font-size:14px;font-family:Georgia,serif;color:var(--txt);background:var(--bg)}
+.field-input:focus{outline:none;border-color:var(--purple-mid)}
+
+/* LEVEL TABS */
+.tab-nav{display:flex;gap:6px;margin-bottom:16px}
+.tab-btn{flex:1;padding:10px 6px;border:1px solid var(--brd2);border-radius:var(--radius-sm);cursor:pointer;font-size:12px;font-weight:700;font-family:Georgia,serif;background:var(--bg);color:var(--txt2);transition:all .15s;text-align:center;line-height:1.4}
+.tab-btn:hover{border-color:var(--brd);color:var(--txt)}
+.tab-btn.ta-active{background:var(--amber-light);border-color:var(--amber-border);color:var(--amber-dark)}
+.tab-btn.tb-active{background:var(--teal-light);border-color:var(--teal-border);color:var(--teal-dark)}
+.tab-btn.tc-active{background:var(--purple-light);border-color:var(--purple-border);color:var(--purple-dark)}
+.level-panel{display:none}.level-panel.active{display:block}
+
+/* PANEL HEADER */
+.panel-hdr{padding:16px 20px;border-radius:var(--radius);margin-bottom:16px;border:1px solid}
+.hdr-a{background:var(--amber-light);border-color:var(--amber-border)}
+.hdr-b{background:var(--teal-light);border-color:var(--teal-border)}
+.hdr-c{background:var(--purple-light);border-color:var(--purple-border)}
+.hdr-title{font-size:16px;font-weight:700;margin-bottom:3px}
+.ha-t{color:var(--amber-dark)}.hb-t{color:var(--teal-dark)}.hc-t{color:var(--purple-dark)}
+.hdr-sub{font-size:12px}
+.ha-s{color:var(--amber-border)}.hb-s{color:var(--teal-border)}.hc-s{color:var(--purple-border)}
+.obj-list{margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:12px;line-height:1.7}
+
+/* PROGRESS */
+.progress{display:flex;gap:6px;margin-bottom:14px;align-items:center}
+.prog-label{font-size:11px;color:var(--txt3);font-style:italic;margin-right:4px}
+.prog-dot{height:6px;flex:1;border-radius:3px;background:var(--brd)}
+.done-a{background:var(--amber-mid)}.done-b{background:var(--teal-mid)}.done-c{background:var(--purple-mid)}
+
+/* ACTIVITY CARD */
+.activity{background:var(--bg);border:1px solid var(--brd);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
+.act-header{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.act-badge{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.badge-a{background:var(--amber-light);color:var(--amber-dark)}
+.badge-b{background:var(--teal-light);color:var(--teal-dark)}
+.badge-c{background:var(--purple-light);color:var(--purple-dark)}
+.act-meta{flex:1}
+.act-cs{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--txt3);margin-bottom:2px}
+.act-q{font-size:14px;color:var(--txt);line-height:1.6}
+
+/* TERM MATCHING */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.terms-col,.defs-col{display:flex;flex-direction:column;gap:6px}
+.col-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);margin-bottom:4px}
+.term-chip{padding:8px 12px;border:1px solid var(--brd2);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;color:var(--txt);background:var(--bg2);transition:all .12s;user-select:none;font-weight:700}
+.term-chip:hover{border-color:var(--brd);background:var(--bg)}
+.term-chip.sel{background:var(--amber-light);border-color:var(--amber-border);color:var(--amber-dark)}
+.term-chip.matched{opacity:.4;pointer-events:none;background:var(--green-ok);border-color:var(--green-brd);color:var(--green-txt)}
+.def-chip{padding:8px 12px;border:1px solid var(--brd2);border-radius:var(--radius-sm);cursor:pointer;font-size:12px;color:var(--txt2);line-height:1.5;background:var(--bg);transition:all .12s}
+.def-chip:hover{border-color:var(--brd);color:var(--txt)}
+.def-chip.ok{background:var(--green-ok);border-color:var(--green-brd);color:var(--green-txt);pointer-events:none}
+.def-chip.err{background:var(--red-err);border-color:var(--red-brd);color:var(--red-txt)}
+
+/* SCENARIO */
+.scenario-box{background:var(--bg2);border-left:3px solid var(--brd2);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px;color:var(--txt);line-height:1.6;margin-bottom:10px;font-style:italic}
+.opts{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid var(--brd);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;color:var(--txt);transition:all .12s;background:var(--bg)}
+.opt:hover{border-color:var(--brd2);background:var(--bg2)}
+.opt input{margin-top:2px;flex-shrink:0}
+.opt.correct{background:var(--green-ok);border-color:var(--green-brd);color:var(--green-txt)}
+.opt.wrong{background:var(--red-err);border-color:var(--red-brd);color:var(--red-txt)}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border:1px solid var(--brd2);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-family:Georgia,serif;background:var(--bg2);color:var(--txt);transition:all .12s;font-weight:700}
+.btn:hover{background:var(--bg3);border-color:var(--brd)}
+.btn-a:hover{background:var(--amber-light);border-color:var(--amber-border);color:var(--amber-dark)}
+.btn-b:hover{background:var(--teal-light);border-color:var(--teal-border);color:var(--teal-dark)}
+.btn-c:hover{background:var(--purple-light);border-color:var(--purple-border);color:var(--purple-dark)}
+.btn-send{padding:11px 20px;font-size:14px;background:var(--bg);border:1.5px solid var(--brd2);width:100%;margin-top:8px;border-radius:var(--radius-sm)}
+
+/* FEEDBACK */
+.fb{margin-top:8px;padding:9px 12px;border-radius:var(--radius-sm);font-size:13px;display:none;line-height:1.5}
+.fb-ok{background:var(--green-ok);color:var(--green-txt);border:1px solid var(--green-brd)}
+.fb-err{background:var(--red-err);color:var(--red-txt);border:1px solid var(--red-brd)}
+.fb-info{background:#EAF3DE;color:#27500A;border:1px solid #639922}
+
+/* WORD BANK & FILL */
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--bg2);border-radius:var(--radius-sm);margin-bottom:12px;border:1px solid var(--brd)}
+.word-chip{padding:5px 12px;border:1px solid var(--brd2);border-radius:20px;font-size:13px;cursor:pointer;background:var(--bg);color:var(--txt);transition:all .12s;font-family:Georgia,serif}
+.word-chip:hover{border-color:var(--brd);background:var(--bg2)}
+.word-chip.wsel{background:var(--teal-light);border-color:var(--teal-border);color:var(--teal-dark)}
+.word-chip.used{opacity:.3;pointer-events:none}
+.fill-text{font-size:14px;line-height:2.4;color:var(--txt)}
+.blank{display:inline-block;min-width:110px;border-bottom:2px solid var(--brd2);text-align:center;cursor:pointer;font-size:13px;color:var(--txt3);padding:0 8px;vertical-align:bottom;transition:all .12s}
+.blank:hover{border-bottom-color:var(--teal-mid)}
+.blank.filled{color:var(--green-txt);border-bottom-color:var(--green-brd);font-weight:700}
+.blank.wrong-fill{color:var(--red-txt);border-bottom-color:var(--red-brd)}
+
+/* TEXTAREA & INPUTS */
+.ws-ta{width:100%;min-height:72px;padding:10px 12px;border:1px solid var(--brd2);border-radius:var(--radius-sm);font-size:13px;font-family:Georgia,serif;color:var(--txt);background:var(--bg);resize:vertical;line-height:1.6}
+.ws-ta:focus{outline:none;border-color:var(--purple-mid)}
+.two-ta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* PASSPORT */
+.passport-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pp-field{display:flex;flex-direction:column;gap:4px}
+.pp-field.full{grid-column:1/-1}
+
+/* SEND SECTION */
+.send-section{background:var(--bg);border:1.5px solid var(--brd2);border-radius:var(--radius);padding:20px;margin-top:16px}
+.send-title{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px}
+.send-sub{font-size:12px;color:var(--txt2);margin-bottom:14px;line-height:1.6}
+.send-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.step{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:var(--bg2);border-radius:var(--radius-sm);font-size:13px;color:var(--txt)}
+.step-num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--brd2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--txt2)}
+.answers-preview{display:none;background:var(--bg2);border:1px solid var(--brd);border-radius:var(--radius-sm);padding:12px;font-size:12px;color:var(--txt2);white-space:pre-wrap;line-height:1.7;max-height:200px;overflow-y:auto;margin-bottom:10px;font-family:monospace}
+.copy-ok{display:none;padding:8px 12px;background:var(--green-ok);border:1px solid var(--green-brd);color:var(--green-txt);border-radius:var(--radius-sm);font-size:13px;text-align:center;margin-bottom:8px}
+.form-link-note{font-size:11px;color:var(--txt3);margin-top:8px;text-align:center;line-height:1.5}
+
+/* RESPONSIVE */
+@media(max-width:540px){
+  .two-col,.two-ta,.passport-grid{grid-template-columns:1fr}
+  .pp-field.full{grid-column:auto}
+  .student-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="site-header">
+  <div class="site-title">Persoana în societatea interculturală</div>
+  <div class="site-sub">Fișe de lucru interactive • Educație socială, clasa a VI-a • OMEN 3393/2017</div>
+  <div class="student-row">
+    <div>
+      <div class="field-label">Numele și prenumele elevului</div>
+      <input class="field-input" id="student-name" type="text" placeholder="ex: Ionescu Maria">
+    </div>
+    <div>
+      <div class="field-label">Clasa</div>
+      <input class="field-input" id="student-class" type="text" placeholder="ex: a VI-a B">
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-nav">
+  <button class="tab-btn ta-active" id="tab-a" onclick="showLevel('a')">⬡ Satisfăcător<br><span style="font-size:10px;font-weight:400">Explorare</span></button>
+  <button class="tab-btn" id="tab-b" onclick="showLevel('b')">⬡ Bine<br><span style="font-size:10px;font-weight:400">Consolidare</span></button>
+  <button class="tab-btn" id="tab-c" onclick="showLevel('c')">⬡ Foarte bine<br><span style="font-size:10px;font-weight:400">Dezvoltare</span></button>
+</div>
+
+<!-- ========== LEVEL A ========== -->
+<div class="level-panel active" id="panel-a">
+  <div class="panel-hdr hdr-a">
+    <div class="hdr-title ha-t">Fișă de lucru — nivel satisfăcător</div>
+    <div class="hdr-sub ha-s">Explorare: Cine sunt și cu cine trăiesc?</div>
+    <div class="obj-list ha-t">
+      <b>Obiectiv vizat:</b> Vei defini și folosi corect termenii-cheie și vei identifica trăsăturile interculturale în situații concrete.
+    </div>
+  </div>
+  <div class="progress">
+    <span class="prog-label">Progres:</span>
+    <div class="prog-dot" id="pa1"></div>
+    <div class="prog-dot" id="pa2"></div>
+    <div class="prog-dot" id="pa3"></div>
+  </div>
+
+  <!-- A1 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-a">1</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.1 — Utilizarea termenilor</div>
+        <div class="act-q">Asociază fiecare termen cu definiția lui. Apasă pe un termen (stânga), apoi pe definiția potrivită (dreapta).</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="terms-col">
+        <div class="col-label">Termeni</div>
+        <div class="term-chip" onclick="selectTerm(this,'spirit deschis')">Spirit deschis</div>
+        <div class="term-chip" onclick="selectTerm(this,'flexibilitate')">Flexibilitate</div>
+        <div class="term-chip" onclick="selectTerm(this,'cooperare')">Cooperare</div>
+        <div class="term-chip" onclick="selectTerm(this,'abilități relaționale')">Abilități relaționale</div>
+        <div class="term-chip" onclick="selectTerm(this,'abilități comunicaționale')">Abilități comunicaționale</div>
+      </div>
+      <div class="defs-col" id="defs-a">
+        <div class="col-label">Definiții</div>
+        <div class="def-chip" data-term="cooperare" onclick="tryMatch(this)">Lucrul împreună cu alții pentru a atinge un scop comun.</div>
+        <div class="def-chip" data-term="spirit deschis" onclick="tryMatch(this)">Disponibilitatea de a cunoaște și de a accepta idei și valori diferite de ale tale.</div>
+        <div class="def-chip" data-term="abilități comunicaționale" onclick="tryMatch(this)">Capacitatea de a transmite și înțelege mesaje clar, verbal și nonverbal.</div>
+        <div class="def-chip" data-term="flexibilitate" onclick="tryMatch(this)">Capacitatea de a te adapta la situații noi sau la puncte de vedere diferite.</div>
+        <div class="def-chip" data-term="abilități relaționale" onclick="tryMatch(this)">Capacitatea de a construi relații pozitive cu persoane diferite de tine.</div>
+      </div>
+    </div>
+    <div class="fb fb-ok" id="fb-a1-ok">Felicitări! Ai asociat toți termenii corect.</div>
+    <div class="fb fb-err" id="fb-a1-err">Nu este potrivirea corectă. Încearcă din nou!</div>
+  </div>
+
+  <!-- A2 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-a">2</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.3 — Analiza situațiilor</div>
+        <div class="act-q">Citește fiecare situație și alege trăsătura interculturală demonstrată. Apasă „Verifică" după ce ai ales toate răspunsurile.</div>
+      </div>
+    </div>
+    <div id="scen-a-container"></div>
+    <button class="btn btn-a" onclick="checkScenarios()">Verifică răspunsurile</button>
+    <div class="fb" id="fb-a2"></div>
+  </div>
+
+  <!-- A3 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-a">3</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.1 + Reflecție personală</div>
+        <div class="act-q">Gândește-te la o situație din viața ta (de la școală, acasă, în cartier) în care ai demonstrat una dintre trăsăturile discutate. Descrie pe scurt ce s-a întâmplat și ce trăsătură ai arătat.</div>
+      </div>
+    </div>
+    <textarea class="ws-ta" id="a3-text" placeholder="Scrie aici răspunsul tău..." oninput="markDone('pa3','done-a')"></textarea>
+    <div class="fb fb-info" style="display:block;margin-top:8px">Nu există răspuns greșit! Ceea ce contează este să identifici trăsătura în propria ta experiență.</div>
+  </div>
+
+  <div class="send-section" id="send-a">
+    <div class="send-title">Trimite răspunsurile profesorului</div>
+    <div class="send-sub">Când ai terminat toate activitățile, urmează pașii de mai jos pentru a trimite răspunsurile tale.</div>
+    <div class="send-steps">
+      <div class="step"><div class="step-num">1</div><span>Apasă butonul <b>„Pregătește răspunsurile"</b> — toate răspunsurile tale se vor aduna automat.</span></div>
+      <div class="step"><div class="step-num">2</div><span>Apasă <b>„Copiază în clipboard"</b> pentru a copia textul.</span></div>
+      <div class="step"><div class="step-num">3</div><span>Apasă <b>„Deschide formularul Google"</b>, lipește (Ctrl+V) și trimite.</span></div>
+    </div>
+    <button class="btn btn-send btn-a" onclick="prepareAnswers('a')">Pregătește răspunsurile</button>
+    <div class="answers-preview" id="preview-a"></div>
+    <div class="copy-ok" id="copy-ok-a">Răspunsurile au fost copiate! Acum deschide formularul Google și lipește.</div>
+    <button class="btn btn-send" id="copy-btn-a" style="display:none" onclick="copyAnswers('a')">Copiază în clipboard</button>
+    <button class="btn btn-send" id="form-btn-a" style="display:none" onclick="openForm()">Deschide formularul Google</button>
+    <div class="form-link-note">Dacă butonul nu funcționează, deschide direct linkul transmis de profesor.</div>
+  </div>
+</div>
+
+<!-- ========== LEVEL B ========== -->
+<div class="level-panel" id="panel-b">
+  <div class="panel-hdr hdr-b">
+    <div class="hdr-title hb-t">Fișă de lucru — nivel bine</div>
+    <div class="hdr-sub hb-s">Consolidare: Înțeleg și aplic!</div>
+    <div class="obj-list hb-t">
+      <b>Obiectiv vizat:</b> Vei rezolva în echipă un studiu de caz și vei argumenta de ce cooperarea și flexibilitatea sunt esențiale în societatea interculturală.
+    </div>
+  </div>
+  <div class="progress">
+    <span class="prog-label">Progres:</span>
+    <div class="prog-dot" id="pb1"></div>
+    <div class="prog-dot" id="pb2"></div>
+    <div class="prog-dot" id="pb3"></div>
+  </div>
+
+  <!-- B1 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-b">1</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 2.3 + CS 1.3 — Studiu de caz</div>
+        <div class="act-q">Citește situația și răspunde la întrebări. Unele întrebări pot avea mai multe răspunsuri corecte.</div>
+      </div>
+    </div>
+    <div class="scenario-box">Ioana, o elevă din România, are un coleg nou, Kemal, venit din Turcia. La ora de grup, Kemal propune să împartă sarcinile altfel decât de obicei. Ioana nu este de acord cu metoda lui, dar în loc să respingă ideea, îl întreabă cum funcționează în țara lui și încearcă să înțeleagă motivul. Împreună găsesc o soluție care combină ambele abordări și lucrează eficient.</div>
+    <div id="case-b1"></div>
+    <button class="btn btn-b" onclick="checkCaseStudy()">Verifică răspunsurile</button>
+    <div class="fb" id="fb-b1"></div>
+  </div>
+
+  <!-- B2 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-b">2</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.1 + CS 2.3 — Completare cu termeni</div>
+        <div class="act-q">Completează textul cu termenii corecți din banca de cuvinte. Apasă pe un cuvânt, apoi pe spațiul gol unde se potrivește.</div>
+      </div>
+    </div>
+    <div class="word-bank" id="word-bank-b">
+      <span class="word-chip" onclick="selectWord(this,'comunicare')">comunicare</span>
+      <span class="word-chip" onclick="selectWord(this,'flexibilitate')">flexibilitate</span>
+      <span class="word-chip" onclick="selectWord(this,'cooperare')">cooperare</span>
+      <span class="word-chip" onclick="selectWord(this,'spirit deschis')">spirit deschis</span>
+      <span class="word-chip" onclick="selectWord(this,'prejudecată')">prejudecată</span>
+      <span class="word-chip" onclick="selectWord(this,'diversitate')">diversitate</span>
+    </div>
+    <div class="fill-text" id="fill-b">
+      Într-o societate interculturală, cel mai important este să ai un
+      <span class="blank" data-answer="spirit deschis" onclick="fillBlank(this)">___________</span>
+      față de obiceiurile și valorile altora. Atunci când apar dificultăți,
+      <span class="blank" data-answer="flexibilitate" onclick="fillBlank(this)">___________</span>
+      ne ajută să ne adaptăm. Dar nimic nu se poate realiza fără
+      <span class="blank" data-answer="cooperare" onclick="fillBlank(this)">___________</span>
+      cu ceilalți. O bună
+      <span class="blank" data-answer="comunicare" onclick="fillBlank(this)">___________</span>
+      este puntea care leagă toate celelalte trăsături.
+    </div>
+    <button class="btn btn-b" style="margin-top:14px" onclick="checkFill()">Verifică completarea</button>
+    <div class="fb" id="fb-b2"></div>
+  </div>
+
+  <!-- B3 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-b">3</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 2.3 + CS 3.2 — Argumentare</div>
+        <div class="act-q">Formulează câte un argument în favoarea cooperării și un argument care să combată rigiditatea față de celălalt. Fii convingător!</div>
+      </div>
+    </div>
+    <div class="two-ta">
+      <div>
+        <div class="field-label" style="color:var(--teal-dark);margin-bottom:6px">Argument pentru cooperare:</div>
+        <textarea class="ws-ta" id="b3-coop" style="min-height:80px" placeholder="Cooperarea este importantă pentru că..." oninput="markDone('pb3','done-b')"></textarea>
+      </div>
+      <div>
+        <div class="field-label" style="color:#A32D2D;margin-bottom:6px">Argument împotriva rigidității:</div>
+        <textarea class="ws-ta" id="b3-rigid" style="min-height:80px" placeholder="Rigiditatea față de celălalt este dăunătoare pentru că..." oninput="markDone('pb3','done-b')"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="send-section" id="send-b">
+    <div class="send-title">Trimite răspunsurile profesorului</div>
+    <div class="send-sub">Când ai terminat toate activitățile, urmează pașii de mai jos.</div>
+    <div class="send-steps">
+      <div class="step"><div class="step-num">1</div><span>Apasă <b>„Pregătește răspunsurile"</b>.</span></div>
+      <div class="step"><div class="step-num">2</div><span>Apasă <b>„Copiază în clipboard"</b>.</span></div>
+      <div class="step"><div class="step-num">3</div><span>Deschide formularul Google, lipește și trimite.</span></div>
+    </div>
+    <button class="btn btn-send btn-b" onclick="prepareAnswers('b')">Pregătește răspunsurile</button>
+    <div class="answers-preview" id="preview-b"></div>
+    <div class="copy-ok" id="copy-ok-b">Răspunsurile au fost copiate! Acum deschide formularul Google și lipește.</div>
+    <button class="btn btn-send" id="copy-btn-b" style="display:none" onclick="copyAnswers('b')">Copiază în clipboard</button>
+    <button class="btn btn-send" id="form-btn-b" style="display:none" onclick="openForm()">Deschide formularul Google</button>
+    <div class="form-link-note">Dacă butonul nu funcționează, deschide direct linkul transmis de profesor.</div>
+  </div>
+</div>
+
+<!-- ========== LEVEL C ========== -->
+<div class="level-panel" id="panel-c">
+  <div class="panel-hdr hdr-c">
+    <div class="hdr-title hc-t">Fișă de lucru — nivel foarte bine</div>
+    <div class="hdr-sub hc-s">Dezvoltare: Creez și propun!</div>
+    <div class="obj-list hc-t">
+      <b>Obiectiv vizat:</b> Vei elabora în echipă un mini-proiect intercultural și vei argumenta cum acesta promovează dialogul intercultural în comunitate.
+    </div>
+  </div>
+  <div class="progress">
+    <span class="prog-label">Progres:</span>
+    <div class="prog-dot" id="pc1"></div>
+    <div class="prog-dot" id="pc2"></div>
+    <div class="prog-dot" id="pc3"></div>
+  </div>
+
+  <!-- C1 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-c">1</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.3 + CS 2.3 — Analiză de scenariu complex</div>
+        <div class="act-q">Citește situația cu atenție și răspunde la toate cele 3 întrebări.</div>
+      </div>
+    </div>
+    <div class="scenario-box">La școala voastră vin pentru o săptămână patru elevi din patru țări diferite: Germania, Senegal, Japonia și Mexic. Profesorul vă cere să formați echipe mixte pentru un proiect. Un coleg refuză: „Nu știu să lucrez cu ei, nu înțelegem în același fel lucrurile." Tu ești liderul grupului.</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div>
+        <div class="field-label" style="margin-bottom:5px;color:var(--purple-dark)">1. Ce trăsături interculturale îi lipsesc colegului tău? Argumentează.</div>
+        <textarea class="ws-ta" id="c1-q1" style="min-height:65px" placeholder="Colegului îi lipsesc... pentru că..." oninput="markDone('pc1','done-c')"></textarea>
+      </div>
+      <div>
+        <div class="field-label" style="margin-bottom:5px;color:var(--purple-dark)">2. Ce i-ai spune colegului? Formulează 2–3 argumente concrete.</div>
+        <textarea class="ws-ta" id="c1-q2" style="min-height:65px" placeholder="I-aș spune că..."></textarea>
+      </div>
+      <div>
+        <div class="field-label" style="margin-bottom:5px;color:var(--purple-dark)">3. Cum ai organiza prima întâlnire a grupului astfel încât toți să se simtă incluși?</div>
+        <textarea class="ws-ta" id="c1-q3" style="min-height:65px" placeholder="Aș organiza întâlnirea astfel..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-c">2</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 1.2 + CS 3.2 — Pașaport intercultural</div>
+        <div class="act-q">Completează-ți propriul pașaport intercultural — un portret sincer al tău ca persoană care trăiește într-o lume diversă.</div>
+      </div>
+    </div>
+    <div class="passport-grid">
+      <div class="pp-field">
+        <div class="field-label">Trăsătura mea cea mai puternică</div>
+        <input class="field-input" id="pp1" type="text" placeholder="ex: cooperarea" oninput="markDone('pc2','done-c')">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">O situație în care am arătat spirit deschis</div>
+        <input class="field-input" id="pp2" type="text" placeholder="Descriere scurtă...">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">Trăsătura pe care vreau să o dezvolt</div>
+        <input class="field-input" id="pp3" type="text" placeholder="ex: flexibilitatea">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">Un lucru învățat de la cineva diferit de mine</div>
+        <input class="field-input" id="pp4" type="text" placeholder="Am învățat că...">
+      </div>
+      <div class="pp-field full">
+        <div class="field-label">Motto-ul meu intercultural (o propoziție proprie)</div>
+        <input class="field-input" id="pp5" type="text" placeholder='ex: "Diferit nu înseamnă inferior, ci interesant."'>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="activity">
+    <div class="act-header">
+      <div class="act-badge badge-c">3</div>
+      <div class="act-meta">
+        <div class="act-cs">CS 2.1 + CS 2.2 — Mini-proiect intercultural</div>
+        <div class="act-q">Planifică împreună cu echipa ta un mini-proiect intercultural pentru clasa sau școala voastră. Completează fișa de proiect.</div>
+      </div>
+    </div>
+    <div class="passport-grid" style="margin-bottom:10px">
+      <div class="pp-field">
+        <div class="field-label">Titlul proiectului</div>
+        <input class="field-input" id="proj1" type="text" placeholder="ex: O zi din lumea noastră" oninput="markDone('pc3','done-c')">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">Produsul final (ce creați)</div>
+        <input class="field-input" id="proj2" type="text" placeholder="ex: afiș, prezentare, jurnal...">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">Trăsăturile interculturale ilustrate</div>
+        <input class="field-input" id="proj3" type="text" placeholder="ex: cooperarea și flexibilitatea">
+      </div>
+      <div class="pp-field">
+        <div class="field-label">Cui îi prezentați proiectul</div>
+        <input class="field-input" id="proj4" type="text" placeholder="ex: clasei, școlii, comunității">
+      </div>
+    </div>
+    <div class="field-label" style="margin-bottom:5px">Cum promovează proiectul vostru dialogul intercultural?</div>
+    <textarea class="ws-ta" id="proj5" placeholder="Proiectul nostru promovează dialogul intercultural prin..."></textarea>
+  </div>
+
+  <div class="send-section" id="send-c">
+    <div class="send-title">Trimite răspunsurile profesorului</div>
+    <div class="send-sub">Când ai terminat toate activitățile, urmează pașii de mai jos.</div>
+    <div class="send-steps">
+      <div class="step"><div class="step-num">1</div><span>Apasă <b>„Pregătește răspunsurile"</b>.</span></div>
+      <div class="step"><div class="step-num">2</div><span>Apasă <b>„Copiază în clipboard"</b>.</span></div>
+      <div class="step"><div class="step-num">3</div><span>Deschide formularul Google, lipește și trimite.</span></div>
+    </div>
+    <button class="btn btn-send btn-c" onclick="prepareAnswers('c')">Pregătește răspunsurile</button>
+    <div class="answers-preview" id="preview-c"></div>
+    <div class="copy-ok" id="copy-ok-c">Răspunsurile au fost copiate! Acum deschide formularul Google și lipește.</div>
+    <button class="btn btn-send" id="copy-btn-c" style="display:none" onclick="copyAnswers('c')">Copiază în clipboard</button>
+    <button class="btn btn-send" id="form-btn-c" style="display:none" onclick="openForm()">Deschide formularul Google</button>
+    <div class="form-link-note">Dacă butonul nu funcționează, deschide direct linkul transmis de profesor.</div>
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+// ── CONFIG — profesorul înlocuiește acest link cu linkul Google Form-ului său ──
+var GOOGLE_FORM_LINK = 'https://docs.google.com/forms/d/e/1FAIpQLScZzidMqN7rEW-_VyrLH8N4RvUR1uqpIGT2DERXDibajzElJg/viewform?usp=publish-editor';
+// ──────────────────────────────────────────────────────────────────────────────
+
+var selTerm=null, selWord=null, matchCount=0, scenSel={}, caseSel={}, filledBlanks={};
+
+function showLevel(l){
+  ['a','b','c'].forEach(function(x){
+    document.getElementById('panel-'+x).classList.remove('active');
+    var tb=document.getElementById('tab-'+x);
+    tb.className='tab-btn';
+  });
+  document.getElementById('panel-'+l).classList.add('active');
+  document.getElementById('tab-'+l).classList.add('t'+l+'-active');
+}
+
+function markDone(id,cls){var d=document.getElementById(id);if(d)d.className='prog-dot '+cls;}
+function showFb(id){var e=document.getElementById(id);if(e)e.style.display='block';}
+function hideFb(id){var e=document.getElementById(id);if(e)e.style.display='none';}
+
+// ── TERM MATCH ──
+function selectTerm(el,name){
+  document.querySelectorAll('.term-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  selTerm=name;
+  hideFb('fb-a1-ok');hideFb('fb-a1-err');
+}
+function tryMatch(el){
+  if(!selTerm)return;
+  var correct=el.getAttribute('data-term')===selTerm;
+  if(correct){
+    el.classList.add('ok');
+    document.querySelectorAll('.term-chip').forEach(function(c){
+      if(c.textContent.trim()===toTitle(selTerm)){c.classList.add('matched');c.classList.remove('sel');}
+    });
+    selTerm=null; matchCount++;
+    if(matchCount>=5){showFb('fb-a1-ok');markDone('pa1','done-a');}
+  } else {
+    el.classList.add('err');
+    setTimeout(()=>el.classList.remove('err'),700);
+    showFb('fb-a1-err');
+  }
+}
+function toTitle(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+
+// ── SCENARIOS ──
+var scenarios=[
+  {id:'s1',text:'Mirela, din România, a primit în bancă o colegă din China. Deși vorbesc puțin una limba celeilalte, Mirela zâmbește, încearcă să comunice prin gesturi și este curioasă să afle cum e viața în China.',
+   opts:['Spirit deschis','Flexibilitate','Cooperare','Abilități comunicaționale'],correct:0},
+  {id:'s2',text:'Grupul trebuia să prezinte proiectul într-un mod nou. Alex a acceptat schimbarea și s-a adaptat rapid la noile cerințe fără să se plângă.',
+   opts:['Cooperare','Flexibilitate','Spirit deschis','Abilități relaționale'],correct:1},
+  {id:'s3',text:'Elena și colegii ei din mai multe țări au lucrat împreună la un proiect. Fiecare a contribuit cu ideile sale, iar rezultatul a fost mai bun decât dacă ar fi lucrat separat.',
+   opts:['Flexibilitate','Spirit deschis','Cooperare','Abilități comunicaționale'],correct:2},
+  {id:'s4',text:'Dan a observat că un coleg din Franța părea trist. Fără să cunoască bine franceza, a folosit expresii simple și limbajul corpului pentru a-i arăta că este acolo pentru el.',
+   opts:['Cooperare','Spirit deschis','Flexibilitate','Abilități comunicaționale'],correct:3}
+];
+function buildScenarios(){
+  var c=document.getElementById('scen-a-container');if(!c)return;
+  var h='';
+  scenarios.forEach(function(s){
+    h+='<div style="margin-bottom:14px"><div class="scenario-box">'+s.text+'</div><div class="opts" id="opts-'+s.id+'">';
+    s.opts.forEach(function(o,i){
+      h+='<label class="opt"><input type="radio" name="'+s.id+'" value="'+i+'" onchange="scenSel[\''+s.id+'\']='+i+'"><span>'+o+'</span></label>';
+    });
+    h+='</div></div>';
+  });
+  c.innerHTML=h;
+}
+function checkScenarios(){
+  var ok=0;
+  scenarios.forEach(function(s){
+    var sel=scenSel[s.id];
+    document.querySelectorAll('#opts-'+s.id+' .opt').forEach(function(o){o.classList.remove('correct','wrong');});
+    if(sel!==undefined){
+      if(parseInt(sel)===s.correct){ok++;document.querySelectorAll('#opts-'+s.id+' .opt')[sel].classList.add('correct');}
+      else{document.querySelectorAll('#opts-'+s.id+' .opt')[sel].classList.add('wrong');document.querySelectorAll('#opts-'+s.id+' .opt')[s.correct].classList.add('correct');}
+    } else {document.querySelectorAll('#opts-'+s.id+' .opt')[s.correct].classList.add('correct');}
+  });
+  var fb=document.getElementById('fb-a2');
+  fb.className='fb '+(ok===scenarios.length?'fb-ok':'fb-err');
+  fb.style.display='block';
+  fb.textContent=ok===scenarios.length?'Excelent! Ai identificat corect toate trăsăturile.':'Ai '+ok+' din '+scenarios.length+' corecte. Răspunsurile corecte sunt evidențiate cu verde.';
+  if(ok>=2)markDone('pa2','done-a');
+}
+
+// ── CASE STUDY ──
+var caseQs=[
+  {q:'Ce trăsătură a demonstrat Ioana când l-a întrebat pe Kemal despre metoda lui?',
+   opts:['a) Spirit deschis și abilități comunicaționale','b) Rigiditate față de celălalt','c) Indiferență față de grup'],correct:['a']},
+  {q:'Care este consecința cooperării dintre Ioana și Kemal?',
+   opts:['a) Kemal a renunțat la ideea lui','b) Au găsit împreună o soluție mai bună','c) Profesorul a ales o altă metodă'],correct:['b']},
+  {q:'Ce ar fi demonstrat Ioana dacă ar fi respins imediat ideea lui Kemal?',
+   opts:['a) Lipsă de flexibilitate','b) Spirit deschis','c) Lipsă de abilități relaționale'],correct:['a','c']}
+];
+function buildCase(){
+  var c=document.getElementById('case-b1');if(!c)return;
+  var h='';
+  caseQs.forEach(function(q,qi){
+    h+='<div style="margin-bottom:12px"><div class="act-q" style="font-size:13px;margin-bottom:6px">'+(qi+1)+'. '+q.q+'</div><div class="opts" id="cq-'+qi+'">';
+    q.opts.forEach(function(o,i){
+      h+='<label class="opt"><input type="checkbox" onchange="updateCC('+qi+',\''+['a','b','c'][i]+'\',this.checked)"><span>'+o+'</span></label>';
+    });
+    h+='</div></div>';
+  });
+  c.innerHTML=h;
+}
+function updateCC(q,l,v){
+  if(!caseSel[q])caseSel[q]=[];
+  if(v){if(!caseSel[q].includes(l))caseSel[q].push(l);}
+  else{caseSel[q]=caseSel[q].filter(x=>x!==l);}
+}
+function checkCaseStudy(){
+  var ok=0;
+  caseQs.forEach(function(q,qi){
+    var sel=(caseSel[qi]||[]).slice().sort().join('');
+    var exp=q.correct.slice().sort().join('');
+    var opts=document.querySelectorAll('#cq-'+qi+' .opt');
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    var lets=['a','b','c'];
+    if(sel===exp){ok++;q.correct.forEach(l=>opts[lets.indexOf(l)].classList.add('correct'));}
+    else{
+      (caseSel[qi]||[]).forEach(l=>{var i=lets.indexOf(l);if(i>=0&&!q.correct.includes(l))opts[i].classList.add('wrong');});
+      q.correct.forEach(l=>opts[lets.indexOf(l)].classList.add('correct'));
+    }
+  });
+  var fb=document.getElementById('fb-b1');
+  fb.className='fb '+(ok===caseQs.length?'fb-ok':'fb-err');
+  fb.style.display='block';
+  fb.textContent=ok===caseQs.length?'Perfect! Ai înțeles corect situația Ioanei și a lui Kemal.':ok+' din '+caseQs.length+' exerciții corecte. Verifică răspunsurile evidențiate.';
+  if(ok>=2)markDone('pb1','done-b');
+}
+
+// ── WORD FILL ──
+function selectWord(el,w){
+  document.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('wsel'));
+  el.classList.add('wsel');
+  selWord={text:w,el:el};
+}
+function fillBlank(el){
+  if(!selWord)return;
+  el.textContent=selWord.text;
+  el.classList.add('filled');
+  filledBlanks[el.getAttribute('data-answer')]=selWord.text;
+  selWord.el.classList.add('used');selWord.el.classList.remove('wsel');
+  selWord=null;
+}
+function checkFill(){
+  var blanks=document.querySelectorAll('#fill-b .blank');
+  var ok=0;
+  blanks.forEach(function(b){
+    var ans=b.getAttribute('data-answer');var filled=b.textContent.trim();
+    b.classList.remove('wrong-fill');
+    if(filled===ans){b.classList.add('filled');ok++;}
+    else if(filled!=='___________'){b.classList.add('wrong-fill');}
+  });
+  var fb=document.getElementById('fb-b2');
+  fb.className='fb '+(ok===4?'fb-ok':'fb-err');fb.style.display='block';
+  fb.textContent=ok===4?'Bravo! Textul este completat corect.':'Ai '+ok+' din 4 corecte. Cuvintele incorecte sunt marcate — încearcă să le schimbi.';
+  if(ok>=3)markDone('pb2','done-b');
+}
+
+// ── ANSWERS COLLECTION ──
+function gv(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+function getAnswers(level){
+  var name=gv('student-name')||'—';
+  var cls=gv('student-class')||'—';
+  var lines=['FIȘĂ DE LUCRU — EDUCAȚIE INTERCULTURALĂ','Elev: '+name,'Clasa: '+cls,'Nivel: '+{a:'Satisfăcător',b:'Bine',c:'Foarte bine'}[level],'Data: '+new Date().toLocaleDateString('ro-RO'),'','─────────────────────────────────────'];
+  if(level==='a'){
+    lines.push('ACTIVITATEA 1 — Asociere termeni:');
+    lines.push('Termeni asociați corect: '+matchCount+' din 5');
+    lines.push('');lines.push('ACTIVITATEA 2 — Scenarii:');
+    var sc=[];scenarios.forEach(s=>{var v=scenSel[s.id];if(v!==undefined)sc.push(scenarios.indexOf(s)+1+'. '+s.opts[parseInt(v)]);});
+    sc.forEach(s=>lines.push(s));
+    lines.push('');lines.push('ACTIVITATEA 3 — Reflecție personală:');
+    lines.push(gv('a3-text')||'(fără răspuns)');
+  }
+  if(level==='b'){
+    lines.push('ACTIVITATEA 1 — Studiu de caz:');
+    caseQs.forEach(function(q,qi){lines.push((qi+1)+'. '+(caseSel[qi]||[]).join(', ')||'—');});
+    lines.push('');lines.push('ACTIVITATEA 2 — Completare text:');
+    document.querySelectorAll('#fill-b .blank').forEach(function(b,i){
+      lines.push((i+1)+'. Răspuns: '+b.textContent.trim());
+    });
+    lines.push('');lines.push('ACTIVITATEA 3 — Argumente:');
+    lines.push('Pro cooperare: '+(gv('b3-coop')||'—'));
+    lines.push('Anti rigiditate: '+(gv('b3-rigid')||'—'));
+  }
+  if(level==='c'){
+    lines.push('ACTIVITATEA 1 — Scenariu complex:');
+    lines.push('Î1: '+(gv('c1-q1')||'—'));
+    lines.push('Î2: '+(gv('c1-q2')||'—'));
+    lines.push('Î3: '+(gv('c1-q3')||'—'));
+    lines.push('');lines.push('ACTIVITATEA 2 — Pașaport intercultural:');
+    lines.push('Trăsătura principală: '+(gv('pp1')||'—'));
+    lines.push('Situație spirit deschis: '+(gv('pp2')||'—'));
+    lines.push('Trăsătură de dezvoltat: '+(gv('pp3')||'—'));
+    lines.push('Lecție de la altul: '+(gv('pp4')||'—'));
+    lines.push('Motto: '+(gv('pp5')||'—'));
+    lines.push('');lines.push('ACTIVITATEA 3 — Mini-proiect:');
+    lines.push('Titlu: '+(gv('proj1')||'—'));
+    lines.push('Produs: '+(gv('proj2')||'—'));
+    lines.push('Trăsături: '+(gv('proj3')||'—'));
+    lines.push('Public: '+(gv('proj4')||'—'));
+    lines.push('Descriere: '+(gv('proj5')||'—'));
+  }
+  return lines.join('\n');
+}
+
+function prepareAnswers(l){
+  var text=getAnswers(l);
+  var prev=document.getElementById('preview-'+l);
+  var copyBtn=document.getElementById('copy-btn-'+l);
+  var formBtn=document.getElementById('form-btn-'+l);
+  prev.textContent=text;prev.style.display='block';
+  copyBtn.style.display='block';formBtn.style.display='block';
+  document.getElementById('copy-ok-'+l).style.display='none';
+}
+function copyAnswers(l){
+  var text=document.getElementById('preview-'+l).textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){
+      document.getElementById('copy-ok-'+l).style.display='block';
+    });
+  } else {
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    document.getElementById('copy-ok-'+l).style.display='block';
+  }
+}
+function openForm(){
+  if(GOOGLE_FORM_LINK==='LINK_GOOGLE_FORM_AICI'){
+    alert('Profesorul nu a configurat încă linkul formularului. Contactează profesorul pentru a primi linkul corect.');
+    return;
+  }
+  window.open(GOOGLE_FORM_LINK,'_blank');
+}
+
+buildScenarios();
+buildCase();
+</script>
+</body>
+</html>
